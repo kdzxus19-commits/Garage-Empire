@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10"><meta name="description" content="Garage Empire — build your automotive empire.">
+<title>Garage Empire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+ <a class="brand" href="#" aria-label="Garage Empire home"><span class="brand-mark">GE</span><span>GARAGE<span class="brand-light"> EMPIRE</span><small>BUILD · TUNE · DOMINATE</small></span></a>
+ <div class="top-stats"><div class="wallet"><span class="currency-icon">$</span><span id="cash">2,500</span></div><div class="wallet parts-wallet"><span class="parts-icon">◆</span><span id="parts">35</span></div><button class="avatar" id="profileShortcut" aria-label="Open profile">R1</button></div>
+</header>
+<main>
+<section class="page active" id="page-home">
+ <div class="welcome-row"><div><p class="eyebrow">YOUR AUTOMOTIVE STORY STARTS HERE</p><h1>THE <em>GARAGE.</em></h1><p class="subline">Every legend starts in a small workshop.</p></div><div class="level-pill"><span>DRIVER LEVEL</span><b id="level">01</b></div></div>
+ <div class="hero-garage">
+  <div class="garage-lights"></div><div class="garage-label"><span class="live-dot"></span> PRIVATE WORKSHOP <span>·</span> BAY 01</div>
+  <div class="car-stage"><div class="car-shadow"></div><div class="car-art" aria-label="Illustration of a dark performance coupe">
+   <div class="car-roof"></div><div class="car-window"></div><div class="car-body"></div><div class="car-front"></div><div class="car-rear"></div><div class="car-skirt"></div><div class="wheel wheel-a"><i></i></div><div class="wheel wheel-b"><i></i></div><div class="headlamp"></div><div class="tail-lamp"></div>
+  </div></div>
+  <div class="hero-bottom"><div><span class="eyebrow">CURRENT PROJECT</span><h2 id="heroCarName">NIGHT RUNNER</h2><p id="heroCarMeta">2004 · STREET COUPE · STOCK</p></div><div class="condition"><strong id="conditionValue">82%</strong><span>CONDITION</span><div class="meter"><i id="conditionBar" style="width:82%"></i></div></div></div>
+ </div>
+ <div class="quick-grid">
+  <button class="action-tile primary" data-go="workshop"><span class="tile-icon">⌁</span><span><b>WORKSHOP</b><small>Repair & upgrade</small></span><span class="tile-arrow">↗</span></button>
+  <button class="action-tile" data-go="race"><span class="tile-icon">旗</span><span><b>RACE EVENT</b><small>Earn cash & XP</small></span><span class="tile-arrow">↗</span></button>
+  <button class="action-tile" data-go="garage"><span class="tile-icon">▱</span><span><b>MY COLLECTION</b><small id="carCount">1 vehicle owned</small></span><span class="tile-arrow">↗</span></button>
+  <button class="action-tile" data-go="missions"><span class="tile-icon">◎</span><span><b>DAILY CONTRACTS</b><small>Complete objectives</small></span><span class="tile-arrow">↗</span></button>
+ </div>
+ <div class="section-heading"><div><p class="eyebrow">TODAY'S OBJECTIVES</p><h3>CONTRACT BOARD</h3></div><button class="text-button" data-go="missions">VIEW ALL ↗</button></div>
+ <div class="contract-card"><div class="contract-icon">🔧</div><div class="contract-copy"><b>First tune-up</b><span>Repair your vehicle once</span><div class="progress-track"><i id="repairProgress" style="width:0%"></i></div></div><div class="reward">+$250</div></div>
+</section>
+<section class="page" id="page-garage">
+ <div class="page-heading"><p class="eyebrow">YOUR COLLECTION</p><h1>MY <em>GARAGE.</em></h1><p class="subline">One car at a time. Build your legacy.</p></div>
+ <div id="garageList" class="vehicle-list"></div>
+ <div class="locked-card"><span>＋</span><div><b>EXPAND YOUR COLLECTION</b><small>New vehicles will unlock as you progress.</small></div><span class="lock-tag">COMING UP</span></div>
+</section>
+<section class="page" id="page-workshop">
+ <div class="page-heading"><p class="eyebrow">BAY 01 · VEHICLE SERVICES</p><h1>THE <em>WORKSHOP.</em></h1><p class="subline">Make it stronger. Make it yours.</p></div>
+ <div class="workshop-car"><div class="mini-car">◢━━━━◣</div><div><b id="workshopCarName">NIGHT RUNNER</b><small>STREET COUPE · 2004</small></div><span class="service-status">IN BAY</span></div>
+ <div class="service-card"><div class="service-head"><span class="service-icon">✚</span><div><b>FULL SERVICE</b><small>Restore vehicle condition by 25 points</small></div><strong>$300</strong></div><div class="service-foot"><span>Requires 10 parts</span><button class="small-button" id="repairBtn">REPAIR VEHICLE</button></div></div>
+ <p class="eyebrow upgrade-label">PERFORMANCE DIVISION</p><div id="upgradeList" class="upgrade-list"></div>
+</section>
+<section class="page" id="page-race">
+ <div class="page-heading"><p class="eyebrow">PROVE YOUR BUILD</p><h1>RACE <em>DAY.</em></h1><p class="subline">Choose your event. Bring your best.</p></div>
+ <div class="race-feature"><div class="race-tag">EVENT 01 · STREET SERIES</div><div class="race-art"><span>01</span><b>NIGHT<br>SPRINT</b></div><div class="race-info"><div><b>Dockside Run</b><small>Short sprint · Beginner</small></div><div class="race-reward">REWARD<strong>$450 + 80 XP</strong></div></div><div class="race-stats"><span>RECOMMENDED POWER <b>55</b></span><span>ENTRY FEE <b>FREE</b></span></div><button class="wide-button" id="raceBtn">ENTER THE RACE <span>↗</span></button></div>
+ <div class="race-note">Race results are based on your car's performance and condition. Upgrade your vehicle to improve your odds.</div>
+</section>
+<section class="page" id="page-missions">
+ <div class="page-heading"><p class="eyebrow">DAILY CONTRACTS</p><h1>THE <em>GRIND.</em></h1><p class="subline">Small jobs. Serious progress.</p></div>
+ <div id="missionList" class="mission-list"></div>
+</section>
+<section class="page" id="page-market">
+ <div class="page-heading"><p class="eyebrow">EMPIRE EXCHANGE</p><h1>THE <em>MARKET.</em></h1><p class="subline">Parts, tools and future projects.</p></div>
+ <div class="market-card"><div class="market-symbol">◆</div><div><b>WORKSHOP PARTS</b><small>Essential components for repairs and tuning.</small><strong>10 PARTS · $180</strong></div><button id="buyPartsBtn" class="small-button">BUY</button></div>
+ <div class="market-card"><div class="market-symbol">✦</div><div><b>MECHANIC'S CRATE</b><small>A useful bundle for your next workshop session.</small><strong>25 PARTS · $400</strong></div><button id="buyCrateBtn" class="small-button">BUY</button></div>
+ <div class="market-disclaimer">The market uses in-game currency only. No real-money purchases are enabled in this prototype.</div>
+</section>
+<section class="page" id="page-profile">
+ <div class="page-heading"><p class="eyebrow">DRIVER DOSSIER</p><h1>YOUR <em>EMPIRE.</em></h1><p class="subline">The road ahead is yours.</p></div>
+ <div class="profile-card"><div class="profile-avatar">R1</div><div><span class="eyebrow">ROOKIE DRIVER</span><h2>ROAD RUNNER</h2><small id="profileLevel">LEVEL 01 · GARAGE OWNER</small></div></div>
+ <div class="profile-stats"><div><b id="profileCash">$2,500</b><small>TOTAL CASH</small></div><div><b id="profileRaces">0</b><small>RACES ENTERED</small></div><div><b id="profileCars">1</b><small>CARS OWNED</small></div></div>
+ <div class="xp-card"><div><b>DRIVER EXPERIENCE</b><span id="xpLabel">0 / 100 XP</span></div><div class="progress-track"><i id="xpBar" style="width:0%"></i></div></div>
+ <button class="reset-button" id="resetBtn">RESET LOCAL GAME SAVE</button>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <button class="nav-item selected" data-page="home"><span>⌂</span><small>HOME</small></button>
+ <button class="nav-item" data-page="garage"><span>▱</span><small>GARAGE</small></button>
+ <button class="nav-item" data-page="workshop"><span>⌁</span><small>WORKSHOP</small></button>
+ <button class="nav-item" data-page="race"><span>⚑</span><small>RACE</small></button>
+ <button class="nav-item" data-page="market"><span>◇</span><small>MARKET</small></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="game.js"></script>
+</body></html>
